@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - SoulSync</title>
+    <style>
+        :root {
+            --primary: #6C63FF;
+            --secondary: #FF6584;
+            --accent: #4ECDC4;
+            --success: #2ECC71;
+            --warning: #F39C12;
+            --lavender: #B19CD9;
+            --gold: #FFD700;
+            --dark: #1a1a2e;
+            --darker: #16213e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.6;
+            animation: float linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.6; }
+            100% { transform: translateY(-1000px) rotate(360deg); opacity: 0; }
+        }
+
+        .navbar {
+            background: rgba(26, 26, 46, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 100;
+            border-bottom: 2px solid rgba(108, 99, 255, 0.3);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .dashboard-container {
+            position: relative;
+            z-index: 10;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .dashboard-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .dashboard-header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .video-container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 2px solid rgba(108, 99, 255, 0.3);
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        video {
+            width: 100%;
+            max-width: 640px;
+            height: auto;
+            border-radius: 15px;
+            border: 3px solid var(--primary);
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .emotion-overlay {
+            flex: 1;
+            min-width: 250px;
+            text-align: center;
+        }
+
+        .emotion-overlay h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--lavender);
+        }
+
+        .emotion-display {
+            font-size: 3rem;
+            font-weight: bold;
+            padding: 2rem;
+            background: linear-gradient(135deg, rgba(108, 99, 255, 0.2), rgba(255, 101, 132, 0.2));
+            border-radius: 15px;
+            margin-bottom: 1rem;
+            color: var(--gold);
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+        }
+
+        .timer-display {
+            margin-top: 0.5rem;
+            color: #FFD700;
+            font-size: 1.2rem;
+            font-weight: bold;
+            min-height: 30px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 1rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .btn {
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            margin: 0.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(108, 99, 255, 0.5);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #555, #777);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .music-player {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 2px solid rgba(78, 205, 196, 0.3);
+        }
+
+        .music-player h3 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+        }
+
+        .track-list {
+            margin: 1.5rem 0;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .track-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .track-item:hover {
+            background: rgba(108, 99, 255, 0.2);
+            transform: translateX(5px);
+        }
+
+        .track-item.playing {
+            background: rgba(108, 99, 255, 0.3);
+            border-left: 4px solid var(--gold);
+        }
+
+        .track-icon {
+            font-size: 2rem;
+        }
+
+        .track-info {
+            flex: 1;
+        }
+
+        .track-info h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .track-info p {
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .analytics-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            border: 2px solid rgba(108, 99, 255, 0.3);
+            transition: all 0.3s;
+        }
+
+        .analytics-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(108, 99, 255, 0.3);
+        }
+
+        .analytics-card h3 {
+            color: var(--lavender);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .analytics-value {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        audio {
+            filter: sepia(20%) saturate(70%) hue-rotate(200deg) brightness(90%);
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+
+        .status-active {
+            background: rgba(46, 204, 113, 0.2);
+            color: var(--success);
+            border: 1px solid var(--success);
+        }
+
+        .status-waiting {
+            background: rgba(243, 156, 18, 0.2);
+            color: var(--warning);
+            border: 1px solid var(--warning);
+        }
+
+        .shuffle-badge {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            background: rgba(255, 215, 0, 0.2);
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            margin-left: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-header h1 { font-size: 2rem; }
+            .video-container { flex-direction: column; }
+            .analytics-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+    
+    <nav class="navbar">
+        <div class="logo">🎵 SoulSync</div>
+        <ul class="nav-links">
+            <li><a href="#dashboard">Dashboard</a></li>
+            <li><a href="#history">History</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#" id="logoutLink">Logout</a></li>
+        </ul>
+    </nav>
+
+    <div class="dashboard-container">
+        <div class="dashboard-header">
+            <h1>Your Emotion Dashboard</h1>
+            <p style="color: var(--lavender); font-size: 1.2rem;">Let AI detect your emotions and find the perfect music</p>
+        </div>
+
+        <!-- Video Container -->
+        <div class="video-container">
+            <video id="videoElement" autoplay playsinline></video>
+            <div class="emotion-overlay">
+                <h3>Detected Emotion:</h3>
+                <div class="emotion-display" id="emotionDisplay">Waiting...</div>
+                <div class="timer-display" id="timerDisplay"></div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div style="margin-top: 1rem;">
+                    <button id="startButton" class="btn btn-primary">Start Detection</button>
+                    <button id="stopButton" class="btn btn-secondary" style="display: none;">Stop</button>
+                </div>
+                <div id="statusBadge" style="margin-top: 1rem;"></div>
+            </div>
+        </div>
+
+        <!-- Music Player -->
+        <div class="music-player" id="musicPlayer" style="display: none;">
+            <h3>🎵 Recommended Music</h3>
+            <div id="musicStatus" style="color: #FFD700; margin-bottom: 1rem; font-size: 0.9rem;"></div>
+            <div class="track-list" id="trackList"></div>
+            <audio id="audioPlayer" controls style="width: 100%; margin-top: 1.5rem; border-radius: 15px;"></audio>
+        </div>
+
+        <!-- Analytics -->
+        <div class="analytics-grid" id="analyticsGrid">
+            <div class="analytics-card">
+                <h3>Total Sessions</h3>
+                <div class="analytics-value" id="totalSessions">0</div>
+            </div>
+            <div class="analytics-card">
+                <h3>Most Common Emotion</h3>
+                <div class="analytics-value" id="commonEmotion" style="font-size: 2rem;">-</div>
+            </div>
+            <div class="analytics-card">
+                <h3>Last Detection</h3>
+                <div class="analytics-value" id="lastEmotion" style="font-size: 2rem;">-</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Particles
+        const particlesContainer = document.getElementById('particles');
+        const colors = ['#6C63FF', '#FF6584', '#4ECDC4', '#2ECC71', '#F39C12'];
+        
+        for (let i = 0; i < 40; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.width = Math.random() * 10 + 5 + 'px';
+            particle.style.height = particle.style.width;
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+            particle.style.animationDuration = Math.random() * 20 + 10 + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // Global variables
+        let video = document.getElementById('videoElement');
+        let canvas = document.createElement('canvas');
+        let isDetecting = false;
+        let detectionTimer = null;
+        let countdownTimer = null;
+        let timeRemaining = 30;
+        let currentTracks = [];
+        let currentTrackIndex = 0;
+        let lastDetectedEmotion = null;
+        let shuffledTracks = [];
+        
+        // Local analytics
+        let localAnalytics = {
+            totalSessions: 0,
+            emotionCounts: {},
+            recentEmotion: null,
+            lastUpdated: null
+        };
+
+        // Fisher-Yates shuffle algorithm
+        function shuffleArray(array) {
+            const shuffled = [...array];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled;
+        }
+
+        // Load local analytics
+        function loadLocalAnalytics() {
+            try {
+                const saved = localStorage.getItem('soulSyncAnalytics');
+                if (saved) {
+                    localAnalytics = JSON.parse(saved);
+                }
+            } catch (e) {
+                console.warn('Could not load local analytics:', e);
+            }
+        }
+
+        // Save local analytics
+        function saveLocalAnalytics() {
+            try {
+                localStorage.setItem('soulSyncAnalytics', JSON.stringify(localAnalytics));
+            } catch (e) {
+                console.warn('Could not save local analytics:', e);
+            }
+        }
+
+        // Update local analytics
+        function updateLocalAnalytics(emotion) {
+            if (!emotion) return;
+            
+            localAnalytics.totalSessions++;
+            localAnalytics.recentEmotion = emotion.toLowerCase();
+            localAnalytics.lastUpdated = new Date().toISOString();
+            
+            if (!localAnalytics.emotionCounts[emotion.toLowerCase()]) {
+                localAnalytics.emotionCounts[emotion.toLowerCase()] = 0;
+            }
+            localAnalytics.emotionCounts[emotion.toLowerCase()]++;
+            
+            saveLocalAnalytics();
+        }
+
+        // Start camera
+        async function startCamera() {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ 
+                    video: { width: 640, height: 480 } 
+                });
+                video.srcObject = stream;
+                updateStatus('Camera Active', 'active');
+            } catch (error) {
+                alert('Camera access denied. Please allow camera access to use this feature.');
+                updateStatus('Camera Error', 'waiting');
+            }
+        }
+
+        // Update status badge
+        function updateStatus(text, type) {
+            const badge = document.getElementById('statusBadge');
+            badge.innerHTML = `<span class="status-badge status-${type}">${text}</span>`;
+        }
+
+        // Capture frame
+        function captureFrame() {
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(video, 0, 0);
+            return canvas.toDataURL('image/jpeg', 0.8);
+        }
+
+        // Start countdown
+        function startCountdown() {
+            timeRemaining = 30;
+            updateTimerDisplay();
+            updateProgressBar();
+
+            if (countdownTimer) {
+                clearInterval(countdownTimer);
+            }
+
+            countdownTimer = setInterval(() => {
+                timeRemaining--;
+                updateTimerDisplay();
+                updateProgressBar();
+
+                if (timeRemaining <= 0) {
+                    clearInterval(countdownTimer);
+                    if (isDetecting) {
+                        console.log('⏰ 30 seconds elapsed - detecting new emotion');
+                        detectEmotion();
+                    }
+                }
+            }, 1000);
+        }
+
+        // Update timer display
+        function updateTimerDisplay() {
+            const timerDisplay = document.getElementById('timerDisplay');
+            const minutes = Math.floor(timeRemaining / 60);
+            const seconds = timeRemaining % 60;
+            timerDisplay.textContent = `Next detection in: ${minutes}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        // Update progress bar
+        function updateProgressBar() {
+            const progressFill = document.getElementById('progressFill');
+            const percentage = ((30 - timeRemaining) / 30) * 100;
+            progressFill.style.width = `${percentage}%`;
+        }
+
+        // Detect emotion
+        async function detectEmotion() {
+            if (!isDetecting || !video.videoWidth) {
+                console.log('Detection skipped - not active or video not ready');
+                return;
+            }
+
+            console.log('📸 Capturing frame for emotion detection...');
+            updateStatus('Analyzing...', 'waiting');
+
+            const imageData = captureFrame();
+
+            try {
+                const response = await fetch('http://localhost:5000/detect_emotion', {
+                    method: 'POST',
+                    headers: { 
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ image: imageData })
+                });
+
+                const data = await response.json();
+                console.log('Backend response:', data);
+
+                if (data.success && data.emotion) {
+                    const emotion = data.emotion.charAt(0).toUpperCase() + data.emotion.slice(1);
+                    const emotionLower = data.emotion.toLowerCase();
+                    
+                    document.getElementById('emotionDisplay').textContent = emotion;
+                    updateStatus(`Emotion: ${emotion}`, 'active');
+
+                    updateLocalAnalytics(emotion);
+                    updateAnalytics();
+
+                    if (data.music && data.music.length > 0) {
+                        console.log(`✅ Received ${data.music.length} music tracks`);
+                        
+                        const isSameEmotion = (lastDetectedEmotion === emotionLower);
+                        displayMusic(data.music, emotion, isSameEmotion);
+                        autoPlayMusic();
+                        
+                        lastDetectedEmotion = emotionLower;
+                    } else {
+                        console.warn('No music tracks received');
+                        showMusicError();
+                    }
+                    
+                    startCountdown();
+                } else {
+                    console.warn('Emotion detection failed:', data.message);
+                    updateStatus('Detection Failed', 'waiting');
+                    
+                    if (isDetecting) {
+                        setTimeout(() => detectEmotion(), 5000);
+                    }
+                }
+            } catch (err) {
+                console.error('❌ Detection request failed:', err);
+                updateStatus('Connection Error', 'waiting');
+                
+                if (isDetecting) {
+                    setTimeout(() => detectEmotion(), 5000);
+                }
+            }
+        }
+
+        // Auto-play music
+        function autoPlayMusic() {
+            const audioPlayer = document.getElementById('audioPlayer');
+            
+            if (shuffledTracks.length > 0) {
+                const validTracks = shuffledTracks.filter(t => t.url && t.url.trim().length > 0);
+                
+                if (validTracks.length > 0) {
+                    currentTrackIndex = 0;
+                    playTrack(0);
+                    
+                    audioPlayer.onended = () => {
+                        currentTrackIndex++;
+                        if (currentTrackIndex < validTracks.length) {
+                            playTrack(currentTrackIndex);
+                        } else {
+                            console.log('🔀 Playlist ended - reshuffling...');
+                            shuffledTracks = shuffleArray(currentTracks);
+                            currentTrackIndex = 0;
+                            playTrack(0);
+                        }
+                    };
+                }
+            }
+        }
+
+        // Play track
+        function playTrack(index) {
+            const audioPlayer = document.getElementById('audioPlayer');
+            const validTracks = shuffledTracks.filter(t => t.url && t.url.trim().length > 0);
+            
+            if (validTracks[index]) {
+                audioPlayer.src = validTracks[index].url;
+                audioPlayer.play().catch(e => {
+                    console.warn('Autoplay prevented:', e);
+                });
+                
+                document.querySelectorAll('.track-item').forEach((item, i) => {
+                    item.classList.remove('playing');
+                });
+                
+                const playingTrack = validTracks[index];
+                const displayedIndex = currentTracks.findIndex(t => 
+                    t.url === playingTrack.url && t.title === playingTrack.title
+                );
+                
+                const trackItems = document.querySelectorAll('.track-item');
+                if (trackItems[displayedIndex]) {
+                    trackItems[displayedIndex].classList.add('playing');
+                }
+            }
+        }
+
+        // Display music
+        function displayMusic(tracks, emotion, isSameEmotion) {
+            const musicPlayer = document.getElementById('musicPlayer');
+            const trackList = document.getElementById('trackList');
+            const musicStatus = document.getElementById('musicStatus');
+
+            currentTracks = tracks;
+            
+            if (isSameEmotion) {
+                console.log('🔀 Same emotion detected - shuffling playlist!');
+                shuffledTracks = shuffleArray(tracks);
+            } else {
+                console.log('🆕 New emotion detected - playing original order');
+                shuffledTracks = [...tracks];
+            }
+            
+            musicPlayer.style.display = 'block';
+            trackList.innerHTML = '';
+
+            const validTracks = tracks.filter(t => t.url && t.url.trim().length > 0);
+
+            if (validTracks.length === 0) {
+                musicStatus.innerHTML = `⚠️ Showing track recommendations for <strong>${emotion}</strong> mood (no previews available)`;
+            } else {
+                const shuffleIndicator = isSameEmotion ? '<span class="shuffle-badge">🔀 Shuffled</span>' : '';
+                musicStatus.innerHTML = `✅ Found ${validTracks.length} tracks for your <strong>${emotion}</strong> mood! ${shuffleIndicator}`;
+            }
+
+            tracks.forEach((track, index) => {
+                const item = document.createElement('div');
+                item.className = 'track-item';
+
+                const hasPreview = !!track.url?.trim();
+                const icon = hasPreview ? '▶️' : '🎵';
+                const source = track.source ? ` <span style="font-size:0.8em;color:#888;">[${track.source}]</span>` : '';
+
+                item.innerHTML = `
+                    <div class="track-icon">${icon}</div>
+                    <div class="track-info">
+                        <h4>${track.title || 'Unknown Title'}</h4>
+                        <p>${track.artist || 'Unknown Artist'}${source}${hasPreview ? '' : ' (Preview unavailable)'}</p>
+                    </div>
+                `;
+
+                if (hasPreview) {
+                    item.style.cursor = 'pointer';
+                    item.onclick = () => {
+                        const shuffledIndex = shuffledTracks.findIndex(t => 
+                            t.url === track.url && t.title === track.title
+                        );
+                        if (shuffledIndex !== -1) {
+                            currentTrackIndex = shuffledIndex;
+                            playTrack(shuffledIndex);
+                        }
+                    };
+                } else {
+                    item.style.opacity = '0.6';
+                    item.style.cursor = 'not-allowed';
+                }
+
+                trackList.appendChild(item);
+            });
+        }
+
+        function showMusicError() {
+            const musicPlayer = document.getElementById('musicPlayer');
+            const trackList = document.getElementById('trackList');
+            const musicStatus = document.getElementById('musicStatus');
+
+            musicPlayer.style.display = 'block';
+            musicStatus.innerHTML = '❌ Unable to load music recommendations right now.';
+            trackList.innerHTML = '<p style="color:#999;text-align:center;padding:2rem;">Please try again later.</p>';
+        }
+
+        // Display analytics
+        function displayAnalytics(data) {
+            console.log('📊 Displaying analytics with data:', data);
+            
+            const totalSessions = data.total_sessions || data.totalSessions || 0;
+            const totalSessionsEl = document.getElementById('totalSessions');
+            if (totalSessionsEl) {
+                totalSessionsEl.textContent = totalSessions;
+            }
+
+            let mostCommon = '-';
+            let maxCount = 0;
+            const emotionCounts = data.emotion_counts || data.emotionCounts || {};
+            
+            if (emotionCounts && Object.keys(emotionCounts).length > 0) {
+                for (const [emo, count] of Object.entries(emotionCounts)) {
+                    if (count > maxCount) {
+                        maxCount = count;
+                        mostCommon = emo;
+                    }
+                }
+                
+                if (mostCommon !== '-') {
+                    mostCommon = mostCommon.charAt(0).toUpperCase() + mostCommon.slice(1);
+                }
+            }
+            
+            const commonEmotionEl = document.getElementById('commonEmotion');
+            if (commonEmotionEl) {
+                commonEmotionEl.textContent = mostCommon;
+            }
+
+            let lastEmotion = data.recent_emotion || data.recentEmotion || '-';
+            if (lastEmotion && lastEmotion !== '-') {
+                lastEmotion = lastEmotion.charAt(0).toUpperCase() + lastEmotion.slice(1);
+            }
+            
+            const lastEmotionEl = document.getElementById('lastEmotion');
+            if (lastEmotionEl) {
+                lastEmotionEl.textContent = lastEmotion;
+            }
+
+            console.log('✅ Analytics displayed:', { 
+                totalSessions, 
+                mostCommon, 
+                lastEmotion,
+                emotionCounts 
+            });
+        }
+
+        // Update analytics
+        async function updateAnalytics() {
+            console.log('🔄 Updating analytics...');
+            console.log('Current local analytics:', localAnalytics);
+            
+            displayAnalytics(localAnalytics);
+            
+            try {
+                const res = await fetch('http://localhost:5000/get_analytics', {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                if (!res.ok) {
+                    throw new Error(`HTTP error! status: ${res.status}`);
+                }
+
+                const data = await res.json();
+                console.log('📊 Backend analytics response:', data);
+
+                if (data && data.success !== false) {
+                    displayAnalytics(data);
+                }
+            } catch (err) {
+                console.warn('⚠️ Analytics fetch failed, using local data:', err);
+            }
+        }
+
+        // Start button
+        document.getElementById('startButton').addEventListener('click', async () => {
+            isDetecting = true;
+            document.getElementById('startButton').style.display = 'none';
+            document.getElementById('stopButton').style.display = 'inline-block';
+
+            await startCamera();
+            
+            setTimeout(() => {
+                if (video.videoWidth > 0) {
+                    console.log('🚀 Starting emotion detection...');
+                    detectEmotion();
+                } else {
+                    console.warn('Video not ready, waiting...');
+                    setTimeout(() => detectEmotion(), 2000);
+                }
+            }, 1000);
+        });
+
+        // Stop button
+        document.getElementById('stopButton').addEventListener('click', () => {
+            console.log('🛑 Stopping detection...');
+            isDetecting = false;
+            lastDetectedEmotion = null;
+            
+            if (countdownTimer) {
+                clearInterval(countdownTimer);
+            }
+
+            document.getElementById('startButton').style.display = 'inline-block';
+            document.getElementById('stopButton').style.display = 'none';
+            document.getElementById('timerDisplay').textContent = '';
+            document.getElementById('progressFill').style.width = '0%';
+            updateStatus('Stopped', 'waiting');
+
+            if (video.srcObject) {
+                video.srcObject.getTracks().forEach(track => track.stop());
+            }
+
+            document.getElementById('audioPlayer').pause();
+        });
+
+        // Navigation handlers
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                const href = link.getAttribute('href');
+                
+                if (href === '#dashboard') {
+                    e.preventDefault();
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                } else if (href === '#history') {
+                    e.preventDefault();
+                    showHistory();
+                } else if (href === '#about') {
+                    e.preventDefault();
+                    showAbout();
+                }
+            });
+        });
+
+        // Logout handler - FIXED to redirect to login page
+        document.getElementById('logoutLink').addEventListener('click', async (e) => {
+            e.preventDefault();
+            
+            const confirmed = confirm('Are you sure you want to logout?');
+            
+            if (confirmed) {
+                // Stop detection if active
+                if (isDetecting) {
+                    isDetecting = false;
+                    if (countdownTimer) clearInterval(countdownTimer);
+                    if (video.srcObject) {
+                        video.srcObject.getTracks().forEach(track => track.stop());
+                    }
+                }
+                
+                // Stop audio
+                document.getElementById('audioPlayer').pause();
+                
+                try {
+                    // Call backend logout endpoint
+                    await fetch('http://localhost:5000/logout', {
+                        method: 'GET',
+                        credentials: 'include'
+                    });
+                } catch (err) {
+                    console.log('Logout request error:', err);
+                }
+                
+                // Redirect to login page
+                window.location.href = '/login';
+            }
+        });
+
+        // Show History Modal
+        function showHistory() {
+            const historyData = localAnalytics;
+            let emotionsList = '';
+            
+            for (const [emotion, count] of Object.entries(historyData.emotionCounts || {})) {
+                const emotionName = emotion.charAt(0).toUpperCase() + emotion.slice(1);
+                emotionsList += `<div style="display:flex;justify-content:space-between;padding:0.8rem;background:rgba(255,255,255,0.05);border-radius:8px;margin-bottom:0.5rem;">
+                    <span>${emotionName}</span>
+                    <span style="color:var(--gold);font-weight:bold;">${count} times</span>
+                </div>`;
+            }
+            
+            if (!emotionsList) {
+                emotionsList = '<p style="color:#999;text-align:center;">No history yet. Start detecting emotions!</p>';
+            }
+            
+            const lastUpdated = historyData.lastUpdated 
+                ? new Date(historyData.lastUpdated).toLocaleString() 
+                : 'Never';
+            
+            showModal('History', `
+                <div style="padding:1rem;">
+                    <h3 style="color:var(--lavender);margin-bottom:1rem;">Emotion Detection History</h3>
+                    <div style="margin-bottom:1.5rem;">
+                        <p style="color:#aaa;margin-bottom:0.5rem;">Total Sessions: <strong style="color:var(--primary);">${historyData.totalSessions || 0}</strong></p>
+                        <p style="color:#aaa;">Last Updated: <strong style="color:var(--accent);">${lastUpdated}</strong></p>
+                    </div>
+                    <h4 style="color:var(--lavender);margin-bottom:1rem;">Emotion Breakdown:</h4>
+                    ${emotionsList}
+                </div>
+            `);
+        }
+
+        // Show About Modal
+        function showAbout() {
+            showModal('About SoulSync', `
+                <div style="padding:1rem;line-height:1.8;">
+                    <h3 style="color:var(--lavender);margin-bottom:1rem;">🎵 Welcome to SoulSync</h3>
+                    <p style="color:#ddd;margin-bottom:1rem;">
+                        SoulSync is an AI-powered emotion detection system that analyzes your facial expressions 
+                        in real-time and recommends music that matches your mood.
+                    </p>
+                    
+                    <h4 style="color:var(--accent);margin:1.5rem 0 0.5rem;">How It Works:</h4>
+                    <ul style="color:#ddd;padding-left:1.5rem;">
+                        <li>Click "Start Detection" to activate your camera</li>
+                        <li>Our AI analyzes your facial expressions</li>
+                        <li>Get personalized music recommendations every 30 seconds</li>
+                        <li>Enjoy music that matches your current emotion</li>
+                    </ul>
+                    
+                    <h4 style="color:var(--accent);margin:1.5rem 0 0.5rem;">Features:</h4>
+                    <ul style="color:#ddd;padding-left:1.5rem;">
+                        <li>Real-time emotion detection (Happy, Sad, Angry, Neutral, etc.)</li>
+                        <li>Smart music shuffle for repeated emotions</li>
+                        <li>Session analytics and history tracking</li>
+                        <li>Privacy-focused: All processing happens locally</li>
+                    </ul>
+                    
+                    <p style="color:#888;margin-top:1.5rem;font-size:0.9rem;text-align:center;">
+                        Made with ❤️ using AI & Machine Learning
+                    </p>
+                </div>
+            `);
+        }
+
+        // Generic Modal Function
+        function showModal(title, content) {
+            const existingModal = document.getElementById('customModal');
+            if (existingModal) {
+                existingModal.remove();
+            }
+            
+            const modal = document.createElement('div');
+            modal.id = 'customModal';
+            modal.innerHTML = `
+                <div style="position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.8);z-index:1000;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(5px);">
+                    <div style="background:linear-gradient(135deg, rgba(26,26,46,0.95), rgba(22,33,62,0.95));border:2px solid rgba(108,99,255,0.3);border-radius:20px;max-width:600px;width:90%;max-height:80vh;overflow-y:auto;position:relative;box-shadow:0 20px 60px rgba(0,0,0,0.5);">
+                        <div style="position:sticky;top:0;background:rgba(26,26,46,0.95);padding:1.5rem;border-bottom:2px solid rgba(108,99,255,0.3);display:flex;justify-content:space-between;align-items:center;">
+                            <h2 style="color:var(--primary);margin:0;">${title}</h2>
+                            <button onclick="document.getElementById('customModal').remove()" style="background:none;border:none;color:#fff;font-size:2rem;cursor:pointer;line-height:1;padding:0;width:30px;height:30px;display:flex;align-items:center;justify-content:center;transition:all 0.3s;" onmouseover="this.style.color='var(--secondary)'" onmouseout="this.style.color='#fff'">&times;</button>
+                        </div>
+                        <div style="padding:1rem;">
+                            ${content}
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+            
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.remove();
+                }
+            });
+            
+            document.addEventListener('keydown', function escHandler(e) {
+                if (e.key === 'Escape') {
+                    modal.remove();
+                    document.removeEventListener('keydown', escHandler);
+                }
+            });
+        }
+
+        // Initialize on page load
+        loadLocalAnalytics();
+        updateAnalytics();
+        updateStatus('Ready to Start', 'waiting');
+    </script>
+</body>
+</html>

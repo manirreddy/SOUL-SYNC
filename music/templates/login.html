@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - SoulSync</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+    
+    <nav class="navbar">
+        <div class="logo">🎵 SoulSync</div>
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/about">About</a></li>
+            <li><a href="/login">Login</a></li>
+            <li><a href="/register">Register</a></li>
+        </ul>
+    </nav>
+
+    <div class="form-container">
+        <div class="form-box">
+            <h2>Welcome Back</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">
+                    Login
+                </button>
+                
+                <p style="text-align: center; margin-top: 1.5rem; color: var(--lavender);">
+                    Don't have an account? <a href="/register" style="color: var(--cyan); text-decoration: none;">Register here</a>
+                </p>
+            </form>
+            
+            <div id="message" style="margin-top: 1rem; padding: 1rem; border-radius: 10px; display: none;"></div>
+        </div>
+    </div>
+
+    <script>
+        // Create particles
+        const particlesContainer = document.getElementById('particles');
+        const colors = ['#6C63FF', '#FF6584', '#4ECDC4', '#2ECC71', '#F39C12', '#E74C3C', '#3498DB', '#9B59B6'];
+        
+        for (let i = 0; i < 50; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.width = Math.random() * 10 + 5 + 'px';
+            particle.style.height = particle.style.width;
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+            particle.style.animationDuration = Math.random() * 20 + 10 + 's';
+            particle.style.animationDelay = Math.random() * 5 + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // Form submission
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const messageDiv = document.getElementById('message');
+            
+            try {
+                const response = await fetch('/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ username, password })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    messageDiv.textContent = 'Login successful! Redirecting...';
+                    messageDiv.style.display = 'block';
+                    messageDiv.style.background = 'rgba(46, 204, 113, 0.2)';
+                    messageDiv.style.border = '2px solid #2ECC71';
+                    messageDiv.style.color = '#2ECC71';
+                    
+                    setTimeout(() => {
+                        window.location.href = '/dashboard';
+                    }, 1500);
+                } else {
+                    messageDiv.textContent = data.message;
+                    messageDiv.style.display = 'block';
+                    messageDiv.style.background = 'rgba(231, 76, 60, 0.2)';
+                    messageDiv.style.border = '2px solid #E74C3C';
+                    messageDiv.style.color = '#E74C3C';
+                }
+            } catch (error) {
+                messageDiv.textContent = 'Login failed. Please try again.';
+                messageDiv.style.display = 'block';
+                messageDiv.style.background = 'rgba(231, 76, 60, 0.2)';
+                messageDiv.style.border = '2px solid #E74C3C';
+                messageDiv.style.color = '#E74C3C';
+            }
+        });
+    </script>
+</body>
+</html>

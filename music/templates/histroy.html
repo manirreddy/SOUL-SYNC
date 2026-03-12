@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>History - SoulSync</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+    
+    <nav class="navbar">
+        <div class="logo">🎵 SoulSync</div>
+        <ul class="nav-links">
+            <li><a href="/dashboard">Dashboard</a></li>
+            <li><a href="/history">History</a></li>
+            <li><a href="/about">About</a></li>
+            <li><a href="/logout">Logout</a></li>
+        </ul>
+    </nav>
+
+    <div class="dashboard-container">
+        <div class="dashboard-header">
+            <h1>Your Emotion Journey</h1>
+            <p style="color: var(--lavender); font-size: 1.2rem;">Track your emotional wellness over time</p>
+        </div>
+
+        <!-- Emotion Distribution -->
+        <div style="max-width: 900px; margin: 2rem auto; background: rgba(26, 26, 46, 0.95); padding: 2rem; border-radius: 30px; border: 2px solid var(--primary); box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);">
+            <h2 style="text-align: center; margin-bottom: 2rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                Emotion Distribution
+            </h2>
+            <div id="emotionChart" style="display: grid; gap: 1rem;"></div>
+        </div>
+
+        <!-- History Timeline -->
+        <div class="history-timeline" id="historyTimeline">
+            <h2 style="text-align: center; margin-bottom: 3rem; font-size: 2.5rem; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                Recent Sessions
+            </h2>
+        </div>
+    </div>
+
+    <script>
+        // Particles
+        const particlesContainer = document.getElementById('particles');
+        const colors = ['#6C63FF', '#FF6584', '#4ECDC4', '#2ECC71', '#F39C12', '#E74C3C'];
+        
+        for (let i = 0; i < 40; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.width = Math.random() * 10 + 5 + 'px';
+            particle.style.height = particle.style.width;
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+            particle.style.animationDuration = Math.random() * 20 + 10 + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // Emotion colors
+        const emotionColors = {
+            happy: '#2ECC71',
+            sad: '#3498DB',
+            angry: '#E74C3C',
+            fear: '#9B59B6',
+            surprise: '#F39C12',
+            disgust: '#95A5A6',
+            neutral: '#34495E'
+        };
+
+        // Load history
+        async function loadHistory() {
+            try {
+                const response = await fetch('/get_history');
+                const data = await response.json();
+                
+                if (data.success && data.history.length > 0) {
+                    displayEmotionChart(data.history);
+                    displayTimeline(data.history);
+                } else {
+                    document.getElementById('historyTimeline').innerHTML = `
+                        <div style="text-align: center; padding: 3rem; color: var(--lavender);">
+                            <div style="font-size: 4rem; margin-bottom: 1rem;">📊</div>
+                            <h3>No history yet</h3>
+                            <p>Start detecting emotions to see your journey</p>
+                            <a href="/dashboard" class="btn btn-primary" style="margin-top: 1rem;">Go to Dashboard</a>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                console.error('Error loading history:', error);
+            }
+        }
+
+        // Display emotion chart
+        function displayEmotionChart(history) {
+            const emotionCounts = {};
+            history.forEach(entry => {
+                const emotion = entry.emotion;
+                emotionCounts[emotion] = (emotionCounts[emotion] || 0) + 1;
+            });
+
+            const chartContainer = document.getElementById('emotionChart');
+            chartContainer.innerHTML = '';
+
+            const maxCount = Math.max(...Object.values(emotionCounts));
+
+            for (const [emotion, count] of Object.entries(emotionCounts)) {
+                const percentage = (count / maxCount) * 100;
+                const barItem = document.createElement('div');
+                barItem.innerHTML = `
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <div style="min-width: 100px; color: var(--lavender); font-weight: 600; text-transform: capitalize;">
+                            ${emotion}
+                        </div>
+                        <div style="flex: 1; background: rgba(108, 99, 255, 0.1); border-radius: 10px; overflow: hidden;">
+                            <div style="width: ${percentage}%; height: 30px; background: ${emotionColors[emotion] || '#6C63FF'}; border-radius: 10px; transition: width 1s ease; display: flex; align-items: center; justify-content: flex-end; padding: 0 1rem; color: #fff; font-weight: bold;">
+                                ${count}
+                            </div>
+                        </div>
+                    </div>
+                `;
+                chartContainer.appendChild(barItem);
+            }
+        }
+
+        // Display timeline
+        function displayTimeline(history) {
+            const timeline = document.getElementById('historyTimeline');
+            
+            // Show last 20 entries
+            const recentHistory = history.slice(-20).reverse();
+            
+            recentHistory.forEach((entry, index) => {
+                const timelineItem = document.createElement('div');
+                timelineItem.className = 'timeline-item';
+                
+                const date = new Date(entry.timestamp);
+                const formattedDate = date.toLocaleString();
+                
+                timelineItem.innerHTML = `
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3 style="color: ${emotionColors[entry.emotion]}; margin-bottom: 0.5rem; text-transform: capitalize; font-size: 1.8rem;">
+                            ${getEmotionEmoji(entry.emotion)} ${entry.emotion}
+                        </h3>
+                        <p style="color: var(--lavender); margin-bottom: 1rem;">
+                            ${formattedDate}
+                        </p>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 0.5rem; margin-top: 1rem;">
+                            ${Object.entries(entry.scores || {}).map(([emotion, score]) => `
+                                <div style="background: rgba(108, 99, 255, 0.1); padding: 0.5rem; border-radius: 8px; text-align: center;">
+                                    <div style="font-size: 0.9rem; color: var(--lavender); text-transform: capitalize;">${emotion}</div>
+                                    <div style="font-weight: bold; color: ${emotionColors[emotion]};">${score.toFixed(1)}%</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+                
+                timeline.appendChild(timelineItem);
+            });
+        }
+
+        // Get emotion emoji
+        function getEmotionEmoji(emotion) {
+            const emojis = {
+                happy: '😊',
+                sad: '😢',
+                angry: '😠',
+                fear: '😨',
+                surprise: '😲',
+                disgust: '😖',
+                neutral: '😐'
+            };
+            return emojis[emotion] || '😐';
+        }
+
+        // Load on page load
+        loadHistory();
+    </script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoulSync - AI-Powered Music Therapy</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+    
+    <nav class="navbar">
+        <div class="logo">🎵 SoulSync</div>
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/about">About</a></li>
+            <li><a href="/login">Login</a></li>
+            <li><a href="/register">Register</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>SoulSync</h1>
+            <p>AI-Powered Music Therapy for Your Emotional Wellbeing</p>
+            <p>Detect emotions in real-time and discover music that matches your mood</p>
+            <div style="margin-top: 2rem; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <a href="/register" class="btn btn-primary">Get Started</a>
+                <a href="/about" class="btn btn-secondary">Learn More</a>
+            </div>
+        </div>
+    </section>
+
+    <section style="padding: 4rem 2rem; max-width: 1200px; margin: 0 auto;">
+        <h2 style="text-align: center; font-size: 3rem; margin-bottom: 3rem; background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+            How It Works
+        </h2>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">📸</div>
+                <h3>1. Capture Your Emotion</h3>
+                <p>Our AI analyzes your facial expressions in real-time using advanced computer vision</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">🧠</div>
+                <h3>2. AI Processing</h3>
+                <p>Deep learning models detect your emotional state with high accuracy</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">🎶</div>
+                <h3>3. Perfect Music Match</h3>
+                <p>Get personalized music recommendations that resonate with your current mood</p>
+            </div>
+        </div>
+    </section>
+
+    <section style="padding: 4rem 2rem; text-align: center; background: rgba(26, 26, 46, 0.5);">
+        <h2 style="font-size: 2.5rem; margin-bottom: 2rem; background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+            Ready to Transform Your Mood?
+        </h2>
+        <a href="/register" class="btn btn-primary" style="font-size: 1.3rem; padding: 1.2rem 3rem;">
+            Start Your Journey
+        </a>
+    </section>
+
+    <script>
+        // Create floating particles
+        const particlesContainer = document.getElementById('particles');
+        const colors = ['#6C63FF', '#FF6584', '#4ECDC4', '#2ECC71', '#F39C12', '#E74C3C', '#3498DB', '#9B59B6'];
+        
+        for (let i = 0; i < 50; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.width = Math.random() * 10 + 5 + 'px';
+            particle.style.height = particle.style.width;
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+            particle.style.animationDuration = Math.random() * 20 + 10 + 's';
+            particle.style.animationDelay = Math.random() * 5 + 's';
+            particlesContainer.appendChild(particle);
+        }
+    </script>
+</body>
+</html>

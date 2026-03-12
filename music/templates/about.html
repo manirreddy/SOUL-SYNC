@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - SoulSync</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+    
+    <nav class="navbar">
+        <div class="logo">🎵 SoulSync</div>
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/about">About</a></li>
+            <li><a href="/login">Login</a></li>
+            <li><a href="/register">Register</a></li>
+        </ul>
+    </nav>
+
+    <div class="about-container">
+        <div class="about-hero">
+            <h1>About SoulSync</h1>
+            <p style="font-size: 1.3rem; color: var(--lavender); max-width: 800px; margin: 0 auto;">
+                Revolutionizing mental wellness through AI-powered emotion detection and personalized music therapy
+            </p>
+        </div>
+
+        <section style="margin: 4rem 0;">
+            <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 2rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                Our Mission
+            </h2>
+            <div style="max-width: 900px; margin: 0 auto; background: rgba(26, 26, 46, 0.95); padding: 3rem; border-radius: 30px; border: 2px solid var(--primary); box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);">
+                <p style="font-size: 1.2rem; line-height: 1.8; color: var(--sky); text-align: center;">
+                    Mental health challenges affect millions worldwide. SoulSync bridges the gap between technology and emotional wellness, 
+                    using cutting-edge AI to understand your feelings and recommend therapeutic music that resonates with your emotional state. 
+                    Our platform combines facial emotion recognition, machine learning, and curated music libraries to create a personalized 
+                    wellness experience that adapts to you in real-time.
+                </p>
+            </div>
+        </section>
+
+        <section style="margin: 4rem 0;">
+            <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 3rem; background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                Key Features
+            </h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🎭</div>
+                    <h3>Real-Time Emotion Detection</h3>
+                    <p>Advanced facial recognition using DeepFace technology analyzes your expressions with 95%+ accuracy to understand your emotional state instantly.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🎼</div>
+                    <h3>Personalized Music Therapy</h3>
+                    <p>AI-curated playlists tailored to your emotions. Whether you need calming melodies or energizing beats, we've got the perfect track.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Wellness Analytics</h3>
+                    <p>Track your emotional journey over time with beautiful visualizations and insights into your mental health patterns.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Privacy First</h3>
+                    <p>Your data is encrypted and secure. We never share your emotional data or listening history with third parties.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🌍</div>
+                    <h3>Single-Language Support</h3>
+                    <p>Access therapeutic music from around the world with support for Single languages and cultural preferences.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Instant Response</h3>
+                    <p>Lightning-fast emotion processing ensures you get music recommendations within seconds of detection.</p>
+                </div>
+            </div>
+        </section>
+
+        <section style="margin: 4rem 0;">
+            <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 3rem; background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                Technology Stack
+            </h2>
+            <div style="max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem;">
+                <div style="background: rgba(26, 26, 46, 0.95); padding: 2rem; border-radius: 20px; border: 2px solid var(--cyan); text-align: center; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">🐍</div>
+                    <h4 style="color: var(--cyan); margin-bottom: 0.5rem;">Python & Flask</h4>
+                    <p style="color: var(--lavender); font-size: 0.9rem;">Backend Framework</p>
+                </div>
+                
+                <div style="background: rgba(26, 26, 46, 0.95); padding: 2rem; border-radius: 20px; border: 2px solid var(--pink); text-align: center; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">🧠</div>
+                    <h4 style="color: var(--pink); margin-bottom: 0.5rem;">DeepFace</h4>
+                    <p style="color: var(--lavender); font-size: 0.9rem;">Emotion AI</p>
+                </div>
+                
+                <div style="background: rgba(26, 26, 46, 0.95); padding: 2rem; border-radius: 20px; border: 2px solid var(--lime); text-align: center; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">📱</div>
+                    <h4 style="color: var(--lime); margin-bottom: 0.5rem;">HTML5/CSS3</h4>
+                    <p style="color: var(--lavender); font-size: 0.9rem;">Modern UI/UX</p>
+                </div>
+                
+                <div style="background: rgba(26, 26, 46, 0.95); padding: 2rem; border-radius: 20px; border: 2px solid var(--orange); text-align: center; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">🎵</div>
+                    <h4 style="color: var(--orange); margin-bottom: 0.5rem;">Jamendo API</h4>
+                    <p style="color: var(--lavender); font-size: 0.9rem;">Music Library</p>
+                </div>
+            </div>
+        </section>
+
+        <section style="margin: 4rem 0; text-align: center; padding: 4rem 2rem; background: rgba(26, 26, 46, 0.5); border-radius: 30px;">
+            <h2 style="font-size: 2.5rem; margin-bottom: 1rem; background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                Ready to Start Your Wellness Journey?
+            </h2>
+            <p style="font-size: 1.2rem; color: var(--lavender); margin-bottom: 2rem;">
+                Join thousands of users who trust SoulSync for their emotional wellness
+            </p>
+            <a href="/register" class="btn btn-primary" style="font-size: 1.3rem; padding: 1.2rem 3rem;">
+                Get Started Now
+            </a>
+        </section>
+
+        <section style="margin: 4rem 0;">
+            <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 3rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                Supported Emotions
+            </h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1.5rem; max-width: 900px; margin: 0 auto;">
+                <div style="background: rgba(46, 204, 113, 0.1); padding: 1.5rem; border-radius: 20px; border: 2px solid #2ECC71; text-align: center;">
+                    <div style="font-size: 3rem; margin-bottom: 0.5rem;">😊</div>
+                    <h4 style="color: #2ECC71;">Happy</h4>
+                </div>
+                <div style="background: rgba(52, 152, 219, 0.1); padding: 1.5rem; border-radius: 20px; border: 2px solid #3498DB; text-align: center;">
+                    <div style="font-size: 3rem; margin-bottom: 0.5rem;">😢</div>
+                    <h4 style="color: #3498DB;">Sad</h4>
+                </div>
+                <div style="background: rgba(231, 76, 60, 0.1); padding: 1.5rem; border-radius: 20px; border: 2px solid #E74C3C; text-align: center;">
+                    <div style="font-size: 3rem; margin-bottom: 0.5rem;">😠</div>
+                    <h4 style="color: #E74C3C;">Angry</h4>
+                </div>
+                <div style="background: rgba(155, 89, 182, 0.1); padding: 1.5rem; border-radius: 20px; border: 2px solid #9B59B6; text-align: center;">
+                    <div style="font-size: 3rem; margin-bottom: 0.5rem;">😨</div>
+                    <h4 style="color: #9B59B6;">Fear</h4>
+                </div>
+                <div style="background: rgba(243, 156, 18, 0.1); padding: 1.5rem; border-radius: 20px; border: 2px solid #F39C12; text-align: center;">
+                    <div style="font-size: 3rem; margin-bottom: 0.5rem;">😲</div>
+                    <h4 style="color: #F39C12;">Surprise</h4>
+                </div>
+                <div style="background: rgba(149, 165, 166, 0.1); padding: 1.5rem; border-radius: 20px; border: 2px solid #95A5A6; text-align: center;">
+                    <div style="font-size: 3rem; margin-bottom: 0.5rem;">😖</div>
+                    <h4 style="color: #95A5A6;">Disgust</h4>
+                </div>
+                <div style="background: rgba(52, 73, 94, 0.1); padding: 1.5rem; border-radius: 20px; border: 2px solid #34495E; text-align: center;">
+                    <div style="font-size: 3rem; margin-bottom: 0.5rem;">😐</div>
+                    <h4 style="color: #34495E;">Neutral</h4>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Particles
+        const particlesContainer = document.getElementById('particles');
+        const colors = ['#6C63FF', '#FF6584', '#4ECDC4', '#2ECC71', '#F39C12', '#E74C3C', '#3498DB', '#9B59B6'];
+        
+        for (let i = 0; i < 50; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.width = Math.random() * 10 + 5 + 'px';
+            particle.style.height = particle.style.width;
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+            particle.style.animationDuration = Math.random() * 20 + 10 + 's';
+            particle.style.animationDelay = Math.random() * 5 + 's';
+            particlesContainer.appendChild(particle);
+        }
+    </script>
+</body>
+</html>
